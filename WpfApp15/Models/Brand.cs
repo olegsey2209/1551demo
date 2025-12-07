@@ -1,0 +1,29 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+
+namespace WpfApp15.Models;
+
+public partial class Brand : ObservableObject
+{
+    private double _id;
+    public double Id
+    {
+        get => _id;
+        set => SetProperty(ref _id, value);
+    }
+
+    private string? _name;
+    public string? Name
+    {
+        get => _name;
+        set => SetProperty(ref _name, value);
+    }
+
+    private ObservableCollection<Product> _products = new();
+    public virtual ICollection<Product> Products
+    {
+        get => _products;
+        set => SetProperty(ref _products, value as ObservableCollection<Product> ?? new ObservableCollection<Product>());
+    }
+}
